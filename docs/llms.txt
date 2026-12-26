@@ -1,0 +1,81 @@
+# OpenAgent Labs — Remote MCP Servers
+
+> 5 production-ready, public-data remote Model Context Protocol (MCP) servers hosted on Apify Cloud using Streamable HTTP (`/mcp`). Compatible with Claude Desktop, Cursor, VS Code, Windsurf, ChatGPT, n8n, Make, and Zapier.
+
+- Homepage: https://257545834-rgb.github.io/openagent-labs-mcp-servers/
+- GitHub Repository: https://github.com/257545834-rgb/openagent-labs-mcp-servers
+- Apify Publisher Profile: https://apify.com/openagent_labs
+- API Token: https://console.apify.com/settings/integrations (Free plan includes $5/month starter credits)
+- Auth Header: `Authorization: Bearer <APIFY_API_TOKEN>`
+- Billing Policy: Pay-per-event; empty, failed, or SSRF-blocked calls are never charged.
+
+## Servers
+
+### 1. Apple App Store Reviews, Search & Charts (MCP)
+- Registry Name: `io.github.257545834-rgb/appstore-reviews-mcp`
+- MCP URL: `https://openagent-labs--appstore-reviews-mcp.apify.actor/mcp`
+- Apify Store: https://apify.com/openagent_labs/appstore-reviews-mcp
+- Data Source: Official Apple iTunes Search, Lookup & RSS JSON APIs
+- Tools: `search_app_store`, `get_app_details`, `get_app_reviews`, `get_top_charts`
+- Pricing: `$0.002/record`, `$0.01/MCP call`
+
+### 2. SEC EDGAR Filings & XBRL Financials (MCP)
+- Registry Name: `io.github.257545834-rgb/sec-edgar-mcp`
+- MCP URL: `https://openagent-labs--sec-edgar-mcp.apify.actor/mcp`
+- Apify Store: https://apify.com/openagent_labs/sec-edgar-mcp
+- Data Source: Official US SEC EDGAR JSON & XBRL APIs
+- Tools: `lookup_company_cik`, `get_sec_filings`, `get_company_financials`
+- Pricing: `$0.005/filing`, `$0.02/summary`, `$0.01/MCP call`
+
+### 3. ClinicalTrials.gov Intelligence (MCP)
+- Registry Name: `io.github.257545834-rgb/clinical-trials-mcp`
+- MCP URL: `https://openagent-labs--clinical-trials-mcp.apify.actor/mcp`
+- Apify Store: https://apify.com/openagent_labs/clinical-trials-mcp
+- Data Source: Official NIH / NLM ClinicalTrials.gov REST API v2
+- Tools: `search_clinical_trials`, `get_trial_details`, `summarize_trial_landscape`
+- Pricing: `$0.005/study`, `$0.01/MCP call`
+
+### 4. SEO, GEO/AEO & llms.txt Website Auditor (MCP)
+- Registry Name: `io.github.257545834-rgb/seo-geo-audit-mcp`
+- MCP URL: `https://openagent-labs--seo-geo-audit-mcp.apify.actor/mcp`
+- Apify Store: https://apify.com/openagent_labs/seo-geo-audit-mcp
+- Data Source: Live HTTP + HTML + `robots.txt` + `llms.txt` (SSRF-safe)
+- Tools: `audit_website_seo_geo`, `check_ai_crawler_readiness`
+- Pricing: `$0.02/audit`, `$0.02/MCP call`
+
+### 5. PDF to Markdown & RAG Chunker (MCP)
+- Registry Name: `io.github.257545834-rgb/pdf-to-markdown-mcp`
+- MCP URL: `https://openagent-labs--pdf-to-markdown-mcp.apify.actor/mcp`
+- Apify Store: https://apify.com/openagent_labs/pdf-to-markdown-mcp
+- Data Source: Pure-JS PDF extraction + SSRF-safe downloader
+- Tools: `extract_pdf_to_markdown`, `chunk_pdf_for_rag`
+- Pricing: `$0.02/PDF`, `$0.02/MCP call`
+
+## Quick Start JSON (`mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "appstore-reviews": {
+      "url": "https://openagent-labs--appstore-reviews-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
+    },
+    "sec-edgar": {
+      "url": "https://openagent-labs--sec-edgar-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
+    },
+    "clinical-trials": {
+      "url": "https://openagent-labs--clinical-trials-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
+    },
+    "seo-geo-audit": {
+      "url": "https://openagent-labs--seo-geo-audit-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
+    },
+    "pdf-to-markdown": {
+      "url": "https://openagent-labs--pdf-to-markdown-mcp.apify.actor/mcp",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_API_TOKEN" }
+    }
+  }
+}
+```

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.257545834-rgb/pdf-to-markdown-mcp",
+  "title": "PDF to Markdown & RAG Chunker (MCP)",
+  "description": "Convert public PDF URLs into clean LLM-ready Markdown, page-by-page text, or RAG chunks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/openagent_labs/pdf-to-markdown-mcp",
+  "repository": {
+    "url": "https://github.com/257545834-rgb/openagent-labs-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://openagent-labs--pdf-to-markdown-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_API_TOKEN> from console.apify.com/settings/integrations (Free $5/mo credit included)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

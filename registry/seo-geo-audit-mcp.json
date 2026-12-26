@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.257545834-rgb/seo-geo-audit-mcp",
+  "title": "SEO, GEO/AEO & llms.txt Auditor (MCP)",
+  "description": "Audit Technical SEO, AI Search (GEO/AEO) readiness, llms.txt, AI crawler rules, and tech stack.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/openagent_labs/seo-geo-audit-mcp",
+  "repository": {
+    "url": "https://github.com/257545834-rgb/openagent-labs-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://openagent-labs--seo-geo-audit-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_API_TOKEN> from console.apify.com/settings/integrations (Free $5/mo credit included)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.257545834-rgb/clinical-trials-mcp",
+  "title": "ClinicalTrials.gov Intelligence (MCP)",
+  "description": "Search ClinicalTrials.gov v2 studies, inspect NCT details, and summarize trial landscapes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/openagent_labs/clinical-trials-mcp",
+  "repository": {
+    "url": "https://github.com/257545834-rgb/openagent-labs-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://openagent-labs--clinical-trials-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_API_TOKEN> from console.apify.com/settings/integrations (Free $5/mo credit included)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

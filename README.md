@@ -1,6 +1,10 @@
 # OpenAgent Labs — 5 Production Remote MCP Servers & Public Data APIs
 
-Production-ready, lightweight, **100% public-data** remote **Model Context Protocol (MCP)** servers and batch REST APIs hosted on Apify Cloud (`Streamable HTTP` at `/mcp`). Works natively with **Claude Desktop, Cursor, Windsurf, ChatGPT, Antigravity, n8n, Make, and Zapier**.
+Production-ready, lightweight, **100% public-data** remote **Model Context Protocol (MCP)** servers and batch REST APIs hosted on Apify Cloud (`Streamable HTTP` at `/mcp`). Works natively with **Claude Desktop, Cursor, VS Code, Windsurf, ChatGPT, Antigravity, n8n, Make, and Zapier**.
+
+- **Live Docs & Interactive Config Generator:** https://257545834-rgb.github.io/openagent-labs-mcp-servers/
+- **AI Agent Discovery (`llms.txt`):** https://257545834-rgb.github.io/openagent-labs-mcp-servers/llms.txt
+- **Apify Publisher Profile:** https://apify.com/openagent_labs
 
 Zero local Docker setup required — plug in your Apify token and start calling tools immediately.
 
@@ -20,9 +24,13 @@ Zero local Docker setup required — plug in your Apify token and start calling 
 
 ---
 
-## Quick Start: Claude Desktop / Cursor / Windsurf
+## Quick Start
 
-Add any (or all) of these servers to your MCP client config (see [mcp-config.json](mcp-config.json) for the copy-paste file):
+Use the [Interactive Config Generator](https://257545834-rgb.github.io/openagent-labs-mcp-servers/#quickstart) or copy directly below. Get your free Apify API token at [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations).
+
+### Claude Desktop / Cursor / Windsurf (`mcp.json`)
+
+See [mcp-config.json](mcp-config.json) for the standalone file:
 
 ```json
 {
@@ -61,11 +69,31 @@ Add any (or all) of these servers to your MCP client config (see [mcp-config.jso
 }
 ```
 
-Get your free Apify API token at [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations).
+### VS Code (`.vscode/mcp.json`)
 
----
+```json
+{
+  "inputs": [
+    {
+      "id": "apify_api_token",
+      "type": "promptString",
+      "description": "Apify API Token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "seo-geo-audit": {
+      "type": "http",
+      "url": "https://openagent-labs--seo-geo-audit-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_api_token}"
+      }
+    }
+  }
+}
+```
 
-## REST API Examples (`curl`)
+### REST API Examples (`curl`)
 
 See [examples/rest-api.sh](examples/rest-api.sh) for ready-to-run batch calls for every server.
 
@@ -87,6 +115,16 @@ curl -X POST "https://api.apify.com/v2/acts/openagent_labs~appstore-reviews-mcp/
 ```
 
 ---
+
+## Official MCP Registry Manifests
+
+Pre-validated `server.json` manifests (conforming to `2025-12-11/server.schema.json`) are stored in [`registry/`](registry/):
+
+- `io.github.257545834-rgb/appstore-reviews-mcp` — [`registry/appstore-reviews-mcp.json`](registry/appstore-reviews-mcp.json)
+- `io.github.257545834-rgb/sec-edgar-mcp` — [`registry/sec-edgar-mcp.json`](registry/sec-edgar-mcp.json)
+- `io.github.257545834-rgb/clinical-trials-mcp` — [`registry/clinical-trials-mcp.json`](registry/clinical-trials-mcp.json)
+- `io.github.257545834-rgb/seo-geo-audit-mcp` — [`registry/seo-geo-audit-mcp.json`](registry/seo-geo-audit-mcp.json)
+- `io.github.257545834-rgb/pdf-to-markdown-mcp` — [`registry/pdf-to-markdown-mcp.json`](registry/pdf-to-markdown-mcp.json)
 
 ## Machine-Readable Registry
 - [mcp-registry.json](mcp-registry.json) lists all 5 servers, endpoints, tool names, pricing events, and Store links.

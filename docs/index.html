@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAgent Labs — 5 Production Remote MCP Servers &amp; Public Data APIs</title>
+  <meta name="description" content="Connect Claude Desktop, Cursor, VS Code, Windsurf, and AI agents to 5 production remote MCP servers: App Store Reviews, SEC EDGAR XBRL, ClinicalTrials.gov, SEO/GEO llms.txt Auditor, and PDF to Markdown." />
+  <meta name="keywords" content="MCP server, remote MCP, Model Context Protocol, Streamable HTTP, Apify, SEC EDGAR MCP, ClinicalTrials MCP, App Store reviews MCP, SEO GEO auditor MCP, PDF to Markdown MCP, llms.txt" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://257545834-rgb.github.io/openagent-labs-mcp-servers/" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://257545834-rgb.github.io/openagent-labs-mcp-servers/llms.txt" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OpenAgent Labs — 5 Production Remote MCP Servers" />
+  <meta property="og:description" content="Zero local setup Streamable HTTP MCP servers hosted on Apify Cloud. Official public data APIs with fair pay-per-event pricing and $5/month free starter credit." />
+  <meta property="og:url" content="https://257545834-rgb.github.io/openagent-labs-mcp-servers/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OpenAgent Labs — 5 Production Remote MCP Servers" />
+  <meta name="twitter:description" content="Plug-and-play remote MCP servers for App Store Reviews, SEC EDGAR XBRL, ClinicalTrials.gov, SEO/GEO Audits, and PDF to Markdown." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OpenAgent Labs Remote MCP Servers",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud / Cross-platform",
+    "url": "https://257545834-rgb.github.io/openagent-labs-mcp-servers/",
+    "description": "Suite of 5 production remote Model Context Protocol (MCP) servers using Streamable HTTP transport for App Store Reviews, SEC EDGAR XBRL Financials, ClinicalTrials.gov v2, SEO/GEO/llms.txt Audits, and PDF to Markdown extraction.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free $5/month Apify starter credit included; pay-per-event pricing starting at $0.002 per record."
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "OpenAgent Labs",
+      "url": "https://apify.com/openagent_labs"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #181f2e;
+      --border: #252f44;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --accent: #5b9dff;
+      --accent-2: #34d399;
+      --accent-soft: rgba(91, 157, 255, 0.14);
+      --code-bg: #080b10;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(91, 157, 255, 0.08), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(52, 211, 153, 0.06), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(91, 157, 255, 0.6);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 820px;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0 auto 30px;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06101f;
+    }
+    .btn-primary:hover {
+      background: #7ab0ff;
+      border-color: #7ab0ff;
+      color: #06101f;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+    .metric span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 40px 0;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Config Generator */
+    .generator {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .gen-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .tab.active {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-color: rgba(91, 157, 255, 0.45);
+    }
+    .server-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.84rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-pill input { accent-color: var(--accent); margin: 0; }
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+    }
+    .code-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      border-bottom: 1px solid #1a2130;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #d6e2f5;
+    }
+    .copy-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+    .copy-btn.copied {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    /* Server Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: rgba(91, 157, 255, 0.55); }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+    .badge {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(91, 157, 255, 0.3);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tool-tag {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      color: #c7d6ed;
+    }
+    .endpoint {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: var(--accent-2);
+      word-break: break-all;
+    }
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .card-meta strong { color: var(--text); }
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .card-actions .btn {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      flex: 1;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 30px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { gap: 12px; font-size: 0.84rem; }
+      .hero { padding: 48px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        OpenAgent Labs
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#quickstart">Quick Start</a>
+        <a href="#servers">Servers</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="https://github.com/257545834-rgb/openagent-labs-mcp-servers" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://apify.com/openagent_labs" target="_blank" rel="noopener">Apify Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="pill">Streamable HTTP &bull; Official Public Data APIs &bull; Zero Local Setup</div>
+      <h1>5 Production Remote MCP Servers for AI Agents</h1>
+      <p>
+        Plug Claude Desktop, Cursor, VS Code, Windsurf, ChatGPT, n8n, or custom agents directly into live
+        App Store Reviews, SEC EDGAR XBRL Financials, ClinicalTrials.gov v2, SEO/GEO Audits, and PDF to Markdown.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quickstart">Generate Client Config</a>
+        <a class="btn" href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">Get Free $5/mo Apify Token</a>
+        <a class="btn" href="https://apify.com/openagent_labs" target="_blank" rel="noopener">Browse Apify Store</a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>5 Servers</strong><span>Hosted on Apify Cloud</span></div>
+        <div class="metric"><strong>$5/mo Free</strong><span>Starter credit on Apify Free Plan</span></div>
+        <div class="metric"><strong>$0 on Errors</strong><span>Empty or failed calls never billed</span></div>
+        <div class="metric"><strong>100% Public</strong><span>Official APIs &amp; SSRF-safe checks</span></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="section-head">
+        <h2>Interactive Config Generator</h2>
+        <p>Select the MCP servers you want, pick your client, and copy the ready-to-use config.</p>
+      </div>
+
+      <div class="generator">
+        <div class="gen-top">
+          <div class="tabs" role="tablist" aria-label="MCP Client">
+            <button class="tab active" role="tab" data-client="claude" aria-selected="true">Claude Desktop</button>
+            <button class="tab" role="tab" data-client="cursor" aria-selected="false">Cursor</button>
+            <button class="tab" role="tab" data-client="vscode" aria-selected="false">VS Code</button>
+            <button class="tab" role="tab" data-client="windsurf" aria-selected="false">Windsurf</button>
+            <button class="tab" role="tab" data-client="curl" aria-selected="false">cURL REST API</button>
+          </div>
+          <button class="copy-btn" id="copyBtn" type="button">Copy Config</button>
+        </div>
+
+        <div class="server-checks" id="serverChecks" aria-label="Select MCP servers"></div>
+
+        <div class="code-wrap">
+          <div class="code-meta">
+            <span id="configPath">claude_desktop_config.json</span>
+            <span>Replace YOUR_APIFY_API_TOKEN</span>
+          </div>
+          <pre><code id="configOutput"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="servers">
+      <div class="section-head">
+        <h2>Available Remote MCP Servers &amp; APIs</h2>
+        <p>Every server supports both Streamable HTTP MCP (<code>/mcp</code>) and synchronous Apify REST API calls.</p>
+      </div>
+      <div class="grid" id="serverGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>OpenAgent Labs</strong> &mdash; Production remote MCP servers hosted on Apify Cloud.
+        Fair billing: failed, empty, or SSRF-blocked requests are never charged.
+      </div>
+      <div class="footer-links">
+        <a href="https://apify.com/openagent_labs" target="_blank" rel="noopener">Apify Store</a>
+        <a href="https://github.com/257545834-rgb/openagent-labs-mcp-servers" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://github.com/257545834-rgb/openagent-labs-mcp-servers/tree/main/registry" target="_blank" rel="noopener">MCP Registry Manifests</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVERS = [
+      {
+        id: "appstore-reviews",
+        slug: "appstore-reviews-mcp",
+        title: "Apple App Store Reviews, Search & Charts",
+        badge: "App Data",
+        description: "Extract Apple App Store reviews, app metadata, keyword search results, and country top charts cleanly from official Apple JSON APIs.",
+        source: "Official Apple iTunes Search, Lookup & RSS JSON APIs",
+        pricing: "$0.002 / record · $0.01 / MCP call",
+        tools: ["search_app_store", "get_app_details", "get_app_reviews", "get_top_charts"],
+        curl: `curl -X POST "https://api.apify.com/v2/acts/openagent_labs~appstore-reviews-mcp/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{"mode":"reviews","appIds":["1232780281"],"country":"us","maxReviews":50}'`
+      },
+      {
+        id: "sec-edgar",
+        slug: "sec-edgar-mcp",
+        title: "SEC EDGAR Filings & XBRL Financials",
+        badge: "Finance",
+        description: "Retrieve official US SEC EDGAR 10-K, 10-Q, and 8-K filings alongside multi-year US-GAAP XBRL financial summaries by ticker or CIK.",
+        source: "Official US SEC EDGAR JSON & XBRL APIs",
+        pricing: "$0.005 / filing · $0.02 / summary · $0.01 / MCP call",
+        tools: ["lookup_company_cik", "get_sec_filings", "get_company_financials"],
+        curl: `curl -X POST "https://api.apify.com/v2/acts/openagent_labs~sec-edgar-mcp/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{"tickers":["AAPL"],"mode":"both","forms":["10-K","10-Q","8-K"],"maxFilingsPerCompany":5,"years":3}'`
+      },
+      {
+        id: "clinical-trials",
+        slug: "clinical-trials-mcp",
+        title: "ClinicalTrials.gov Intelligence",
+        badge: "Healthcare",
+        description: "Search ClinicalTrials.gov v2 studies, pull detailed NCT protocol records, and summarize competitive trial landscapes for biotech research.",
+        source: "Official NIH / NLM ClinicalTrials.gov REST API v2",
+        pricing: "$0.005 / study · $0.01 / MCP call",
+        tools: ["search_clinical_trials", "get_trial_details", "summarize_trial_landscape"],
+        curl: `curl -X POST "https://api.apify.com/v2/acts/openagent_labs~clinical-trials-mcp/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{"condition":"non-small cell lung cancer","status":["RECRUITING"],"maxStudies":10}'`
+      },
+      {
+        id: "seo-geo-audit",
+        slug: "seo-geo-audit-mcp",
+        title: "SEO, GEO/AEO & llms.txt Auditor",
+        badge: "SEO / GEO",
+        description: "Audit technical SEO signals, AI search (GEO/AEO) readiness, llms.txt, GPTBot/ClaudeBot/PerplexityBot robots.txt rules, and tech stacks.",
+        source: "Live HTTP + HTML + robots.txt + llms.txt (SSRF-safe)",
+        pricing: "$0.02 / audit · $0.02 / MCP call",
+        tools: ["audit_website_seo_geo", "check_ai_crawler_readiness"],
+        curl: `curl -X POST "https://api.apify.com/v2/acts/openagent_labs~seo-geo-audit-mcp/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{"urls":["https://apify.com"],"checkSubfiles":true}'`
+      },
+      {
+        id: "pdf-to-markdown",
+        slug: "pdf-to-markdown-mcp",
+        title: "PDF to Markdown & RAG Chunker",
+        badge: "RAG / Docs",
+        description: "Convert public PDF URLs into clean LLM-ready Markdown, page-by-page text, metadata, or overlapping chunks optimized for RAG pipelines.",
+        source: "Pure-JS PDF extraction + SSRF-safe downloader",
+        pricing: "$0.02 / PDF · $0.02 / MCP call",
+        tools: ["extract_pdf_to_markdown", "chunk_pdf_for_rag"],
+        curl: `curl -X POST "https://api.apify.com/v2/acts/openagent_labs~pdf-to-markdown-mcp/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{"urls":["https://arxiv.org/pdf/1706.03762"],"mode":"markdown","chunkSize":1200}'`
+      }
+    ];
+
+    const CLIENT_PATHS = {
+      claude: "claude_desktop_config.json",
+      cursor: ".cursor/mcp.json",
+      vscode: ".vscode/mcp.json",
+      windsurf: "~/.codeium/windsurf/mcp_config.json",
+      curl: "Terminal (Apify Sync REST API)"
+    };
+
+    const selected = new Set(SERVERS.map(s => s.id));
+    let activeClient = "claude";
+
+    const checksEl = document.getElementById("serverChecks");
+    const gridEl = document.getElementById("serverGrid");
+    const outputEl = document.getElementById("configOutput");
+    const pathEl = document.getElementById("configPath");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function renderChecks() {
+      checksEl.innerHTML = SERVERS.map(s => `
+        <label class="check-pill">
+          <input type="checkbox" data-id="${s.id}" ${selected.has(s.id) ? "checked" : ""} />
+          <span>${s.id}</span>
+        </label>
+      `).join("");
+
+      checksEl.querySelectorAll("input").forEach(input => {
+        input.addEventListener("change", () => {
+          if (input.checked) {
+            selected.add(input.dataset.id);
+          } else if (selected.size > 1) {
+            selected.delete(input.dataset.id);
+          } else {
+            input.checked = true;
+            return;
+          }
+          renderConfig();
+        });
+      });
+    }
+
+    function renderCards() {
+      gridEl.innerHTML = SERVERS.map(s => {
+        const storeUrl = `https://apify.com/openagent_labs/${s.slug}`;
+        const mcpUrl = `https://openagent-labs--${s.slug}.apify.actor/mcp`;
+        const manifestUrl = `https://github.com/257545834-rgb/openagent-labs-mcp-servers/blob/main/registry/${s.slug}.json`;
+        return `
+          <article class="card">
+            <div class="card-top">
+              <h3>${s.title}</h3>
+              <span class="badge">${s.badge}</span>
+            </div>
+            <p>${s.description}</p>
+            <div class="tools">${s.tools.map(t => `<span class="tool-tag">${t}</span>`).join("")}</div>
+            <div class="endpoint">${mcpUrl}</div>
+            <div class="card-meta">
+              <div><strong>Source:</strong> ${s.source}</div>
+              <div><strong>Pricing:</strong> ${s.pricing}</div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="${storeUrl}" target="_blank" rel="noopener">Open on Apify Store</a>
+              <a class="btn" href="${manifestUrl}" target="_blank" rel="noopener">server.json</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderConfig() {
+      const list = SERVERS.filter(s => selected.has(s.id));
+      pathEl.textContent = CLIENT_PATHS[activeClient];
+
+      if (activeClient === "curl") {
+        outputEl.textContent = list.map(s => `# ${s.title}\n${s.curl}`).join("\n\n");
+        return;
+      }
+
+      if (activeClient === "vscode") {
+        const serversObj = {};
+        for (const s of list) {
+          serversObj[s.id] = {
+            type: "http",
+            url: `https://openagent-labs--${s.slug}.apify.actor/mcp`,
+            headers: {
+              Authorization: "Bearer ${input:apify_api_token}"
+            }
+          };
+        }
+        outputEl.textContent = JSON.stringify({
+          inputs: [
+            {
+              id: "apify_api_token",
+              type: "promptString",
+              description: "Apify API Token (console.apify.com/settings/integrations)",
+              password: true
+            }
+          ],
+          servers: serversObj
+        }, null, 2);
+        return;
+      }
+
+      const mcpServers = {};
+      for (const s of list) {
+        mcpServers[s.id] = {
+          url: `https://openagent-labs--${s.slug}.apify.actor/mcp`,
+          headers: {
+            Authorization: "Bearer YOUR_APIFY_API_TOKEN"
+          }
+        };
+      }
+      outputEl.textContent = JSON.stringify({ mcpServers }, null, 2);
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        activeClient = tab.dataset.client;
+        renderConfig();
+      });
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(outputEl.textContent);
+        copyBtn.textContent = "Copied!";
+        copyBtn.classList.add("copied");
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Config";
+          copyBtn.classList.remove("copied");
+        }, 1600);
+      } catch {
+        copyBtn.textContent = "Select & Copy";
+      }
+    });
+
+    renderChecks();
+    renderCards();
+    renderConfig();
+  </script>
+</body>
+</html>

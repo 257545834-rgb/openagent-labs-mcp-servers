@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.257545834-rgb/sec-edgar-mcp",
+  "title": "SEC EDGAR Filings & XBRL Financials (MCP)",
+  "description": "Fetch official US SEC EDGAR 10-K/10-Q/8-K filings and multi-year US-GAAP XBRL financials.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/openagent_labs/sec-edgar-mcp",
+  "repository": {
+    "url": "https://github.com/257545834-rgb/openagent-labs-mcp-servers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://openagent-labs--sec-edgar-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_API_TOKEN> from console.apify.com/settings/integrations (Free $5/mo credit included)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
