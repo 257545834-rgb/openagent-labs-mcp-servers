@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "appstore-reviews": {
+      "url": "https://openagent-labs--appstore-reviews-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "sec-edgar": {
+      "url": "https://openagent-labs--sec-edgar-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "clinical-trials": {
+      "url": "https://openagent-labs--clinical-trials-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "seo-geo-audit": {
+      "url": "https://openagent-labs--seo-geo-audit-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "pdf-to-markdown": {
+      "url": "https://openagent-labs--pdf-to-markdown-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}

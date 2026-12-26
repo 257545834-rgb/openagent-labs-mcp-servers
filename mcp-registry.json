@@ -1,0 +1,48 @@
+{
+  "publisher": "OpenAgent Labs",
+  "profileUrl": "https://apify.com/openagent_labs",
+  "transport": "streamable-http",
+  "authHeader": "Authorization: Bearer <APIFY_API_TOKEN>",
+  "servers": [
+    {
+      "name": "appstore-reviews-mcp",
+      "title": "Apple App Store Reviews, Search & Charts API (MCP)",
+      "storeUrl": "https://apify.com/openagent_labs/appstore-reviews-mcp",
+      "mcpUrl": "https://openagent-labs--appstore-reviews-mcp.apify.actor/mcp",
+      "tools": ["search_app_store", "get_app_details", "get_app_reviews", "get_top_charts"],
+      "pricing": { "app-review": 0.002, "mcp-tool-call": 0.01 }
+    },
+    {
+      "name": "sec-edgar-mcp",
+      "title": "SEC EDGAR Filings, XBRL Financials & Company Intelligence (MCP)",
+      "storeUrl": "https://apify.com/openagent_labs/sec-edgar-mcp",
+      "mcpUrl": "https://openagent-labs--sec-edgar-mcp.apify.actor/mcp",
+      "tools": ["lookup_company_cik", "get_sec_filings", "get_company_financials"],
+      "pricing": { "filing-record": 0.005, "financial-summary": 0.02, "mcp-tool-call": 0.01 }
+    },
+    {
+      "name": "clinical-trials-mcp",
+      "title": "ClinicalTrials.gov Intelligence API & MCP Server",
+      "storeUrl": "https://apify.com/openagent_labs/clinical-trials-mcp",
+      "mcpUrl": "https://openagent-labs--clinical-trials-mcp.apify.actor/mcp",
+      "tools": ["search_clinical_trials", "get_trial_details", "summarize_trial_landscape"],
+      "pricing": { "study-result": 0.005, "mcp-tool-call": 0.01 }
+    },
+    {
+      "name": "seo-geo-audit-mcp",
+      "title": "SEO, GEO/AEO, Tech Stack & llms.txt Website Auditor (MCP)",
+      "storeUrl": "https://apify.com/openagent_labs/seo-geo-audit-mcp",
+      "mcpUrl": "https://openagent-labs--seo-geo-audit-mcp.apify.actor/mcp",
+      "tools": ["audit_website_seo_geo", "check_ai_crawler_readiness"],
+      "pricing": { "page-audit": 0.02, "mcp-tool-call": 0.02 }
+    },
+    {
+      "name": "pdf-to-markdown-mcp",
+      "title": "PDF to Markdown & RAG Chunker API (MCP)",
+      "storeUrl": "https://apify.com/openagent_labs/pdf-to-markdown-mcp",
+      "mcpUrl": "https://openagent-labs--pdf-to-markdown-mcp.apify.actor/mcp",
+      "tools": ["extract_pdf_to_markdown", "chunk_pdf_for_rag"],
+      "pricing": { "pdf-extracted": 0.02, "mcp-tool-call": 0.02 }
+    }
+  ]
+}
