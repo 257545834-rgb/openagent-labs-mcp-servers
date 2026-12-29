@@ -126,8 +126,33 @@ Pre-validated `server.json` manifests (conforming to `2025-12-11/server.schema.j
 - `io.github.257545834-rgb/seo-geo-audit-mcp` — [`registry/seo-geo-audit-mcp.json`](registry/seo-geo-audit-mcp.json)
 - `io.github.257545834-rgb/pdf-to-markdown-mcp` — [`registry/pdf-to-markdown-mcp.json`](registry/pdf-to-markdown-mcp.json)
 
+## Self-Hosting / Local Development
+
+Full TypeScript source code for all 5 servers is included under [`servers/`](servers/) under the **MIT License** ([LICENSE](LICENSE)).
+
+Requirements: Node.js `>= 20.0.0`.
+
+```bash
+cd servers/sec-edgar-mcp   # or any server under servers/
+npm install
+npm run build
+MCP_MODE=true ACTOR_WEB_SERVER_PORT=3000 npm start
+# Endpoint: http://127.0.0.1:3000/mcp (Streamable HTTP)
+```
+
+- [servers/appstore-reviews-mcp](servers/appstore-reviews-mcp) — Apple App Store Reviews, Search & Charts MCP
+- [servers/sec-edgar-mcp](servers/sec-edgar-mcp) — SEC EDGAR Filings & XBRL US-GAAP Financials MCP
+- [servers/clinical-trials-mcp](servers/clinical-trials-mcp) — ClinicalTrials.gov v2 Intelligence MCP
+- [servers/seo-geo-audit-mcp](servers/seo-geo-audit-mcp) — SEO, GEO/AEO, Tech Stack & `llms.txt` Auditor MCP
+- [servers/pdf-to-markdown-mcp](servers/pdf-to-markdown-mcp) — PDF to Markdown & RAG Chunker MCP
+
+> Local runs skip Apify Pay-Per-Event billing automatically; hosted Apify Cloud endpoints handle scaling, TLS, uptime, and authentication out of the box.
+
 ## Machine-Readable Registry
 - [mcp-registry.json](mcp-registry.json) lists all 5 servers, endpoints, tool names, pricing events, and Store links.
+
+## License
+[MIT](LICENSE) — © 2026 OpenAgent Labs.
 
 ## Publisher
 Maintained by **OpenAgent Labs** — [apify.com/openagent_labs](https://apify.com/openagent_labs).

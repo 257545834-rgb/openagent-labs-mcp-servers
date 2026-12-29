@@ -1,0 +1,24 @@
+{
+  "name": "sec-edgar-mcp",
+  "version": "1.0.0",
+  "description": "SEC EDGAR Filings, XBRL Financials & Company Intelligence API and Standby MCP Server for Apify Store",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "apify": "^3.2.6",
+    "express": "^4.21.2",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
